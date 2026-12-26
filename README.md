@@ -4,7 +4,21 @@
 
 The construction represents every integer $t\ge 2$ as $a+n^2$ with $a\in A$ and $n\ge 1$. Its counting function satisfies $\limsup_{X\to\infty} A(X)/\sqrt X=3145/702$. This bounds the optimum from above. Determining the optimum remains open.
 
-## What to check
+## Check this repository
+
+[Challenge](Challenge.lean) · [Solution](Solution.lean) · [Proof source](Proof33.lean) · [Scope and provenance](formalization.yaml)
+
+With Git, elan and a Linux environment supporting bubblewrap, run the following commands from a fresh clone. The toolchain and Mathlib revision are pinned.
+
+```sh
+lake exe cache get
+lake build
+lake comparator
+```
+
+The repository ports the published development to Lean 4.37.1. Related modules are grouped into larger source files. The deliberate `sorry` placeholders in the challenge specify the comparison targets. The solution proves those statements from the proof source. The comparison isolates the construction, counting estimate and exact limit superior.
+
+## Published proof guide
 
 Start with `Squares.full_theorem_one` in `SquareComplements.lean`. The proof guide also covers the family-specific optimality and obstruction results.
 
@@ -18,7 +32,7 @@ lake build
 lake env lean SquareComplements.lean
 ```
 
-The published sources target Lean 4.29.0 and Mathlib v4.29.0. The archive is the reference version for the paper. Any port to a newer toolchain needs its own verification.
+The published sources target Lean 4.29.0 and Mathlib v4.29.0. The archive is the reference version for the paper.
 
 ## Credits
 
