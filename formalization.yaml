@@ -1,0 +1,83 @@
+version: v0.4
+project:
+  name: Erdős 33 — An improved upper bound for additive complements of the squares
+  description: The construction represents every integer $t\ge 2$ as $a+n^2$ with $a\in A$ and $n\ge 1$. Its counting
+    function satisfies $\limsup_{X\to\infty} A(X)/\sqrt X=3145/702$. This bounds the optimum from above. Determining
+    the optimum remains open.
+  authors:
+  - C. M. Hong
+  license: CC-BY-4.0
+  responsible_maintainers:
+  - C. M. Hong
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B13
+sources:
+- title: 'Erdős Problem 33: An Improved Upper Bound for Additive Complements of the Squares'
+  authors:
+  - C. M. Hong
+  type: preprint
+  id: 10.5281/zenodo.25636949
+  location: https://doi.org/10.5281/zenodo.25636949
+  relationship: formalizes
+  license: CC-BY-4.0
+  author_endorsement: participated
+- title: Erdős Problem 33
+  type: problem statement
+  location: https://www.erdosproblems.com/33
+  relationship: background
+  author_endorsement: n/a
+related_formalizations:
+- id: https://zenodo.org/records/25636949
+  relationship: adapts
+  note: Port of the Lean 4.29.0 supplement Square_Complements_Lean_Verification.zip to Lean 4.37.1 with a separate
+    comparison statement and solution.
+status:
+  scope: Theorem 1, existence of the positive-square cover with its uniform estimate and exact limsup. The challenge
+    omits the lower bound and does not determine the optimum.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models:
+    - Orly AI
+    - OpenAI Codex
+    framework: Orchestration AI
+    tool_setup: Local model assistance, external AI tools from Anthropic and OpenAI, Lean 4 and Mathlib tactics.
+      Codex prepared the comparison project and port.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: local machine and hosted services
+    prompting_notes: Formalize the result and check its scope against the paper. Prepare a separate Lean project
+      for comparison.
+  spend_usd: not tracked
+  notes: Research assistance from Orchestration AI, Orly AI, Anthropic and OpenAI. Formalization with Lean 4 and
+    Mathlib. Research programme at OrchestrationAI.com, Abu Dhabi, UAE. Model versions and the division of work
+    on individual lemmas were not recorded here.
+fidelity:
+  divergences: Theorem 1, existence of the positive-square cover with its uniform estimate and exact limsup. The
+    challenge omits the lower bound and does not determine the optimum.
+review:
+  status: self-assessed
+  reviewers: []
+  notes: Compared the stated hypotheses with the corresponding source declarations. Independent human review and
+    Palomar review are pending.
+alignment:
+  namespace: Hong33
+  statements:
+  - source: 'Erdős Problem 33: An Improved Upper Bound for Additive Complements of the Squares'
+    lean: Hong33.upper_bound
+    module: Solution
+    status: proved
+    note: Theorem 1, existence of the positive-square cover with its uniform estimate and exact limsup. The challenge
+      omits the lower bound and does not determine the optimum.
+acknowledgements: Research assistance from Orchestration AI, Orly AI, Anthropic and OpenAI. Formalization with Lean
+  4 and Mathlib. Research programme at OrchestrationAI.com, Abu Dhabi, UAE.
